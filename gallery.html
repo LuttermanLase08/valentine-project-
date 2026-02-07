@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Kenangan - Valentine</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        .gallery-page {
+            padding: 20px;
+        }
+        
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .gallery-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #e74c8c;
+            margin-bottom: 10px;
+        }
+        
+        .gallery-subtitle {
+            font-size: 1.2rem;
+            color: #8a5a7a;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            height: 250px;
+            cursor: pointer;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        .gallery-caption {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .gallery-date {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .back-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto 50px;
+            text-align: center;
+            background: linear-gradient(45deg, #e74c8c, #ff6b8b);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            animation: zoomIn 0.3s;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: #ff6b8b;
+        }
+        
+        @keyframes zoomIn {
+            from {transform: scale(0.8); opacity: 0;}
+            to {transform: scale(1); opacity: 1;}
+        }
+        
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-title {
+                font-size: 2.5rem;
+            }
+            
+            .gallery-container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 15px;
+            }
+            
+            .gallery-item {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Latar belakang dengan efek hati -->
+    <div class="hearts-background"></div>
+    
+    <!-- Kontainer utama -->
+    <div class="container gallery-page">
+        <div class="gallery-header animate__animated animate__fadeInDown">
+            <h1 class="gallery-title"><i class="fas fa-heart"></i> Galeri Kenangan Kita <i class="fas fa-heart"></i></h1>
+            <p class="gallery-subtitle">Setiap momen bersamamu adalah kenangan indah yang tak ternilai. Mari kita lihat kembali perjalanan cinta kita melalui foto-foto ini.</p>
+        </div>
+        
+        <!-- Galeri foto -->
+        <div class="gallery-container">
+            <!-- Foto 1 -->
+            <div class="gallery-item animate__animated animate__fadeInUp" onclick="openModal('assets/photo1.jpg')">
+                <img src="assets/placeholder.jpg" alt="Momen pertama kita bertemu" class="gallery-img" data-src="assets/photos/1768295592395.jpg">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">Pertemuan Pertama</div>
+                    <div class="gallery-date">14 Februari 2020</div>
+                </div>
+            </div>
+            
+            <!-- Foto 2 -->
+            <div class="gallery-item animate__animated animate__fadeInUp animate__delay-1s" onclick="openModal('assets/photo2.jpg')">
+                <img src="assets/placeholder.jpg" alt="Liburan pertama bersama" class="gallery-img" data-src="assets/photos/1769961147481.jpg">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">Liburan Pertama</div>
+                    <div class="gallery-date">Juli 2020</div>
+                </div>
+            </div>
+            
+            <!-- Foto 3 -->
+            <div class="gallery-item animate__animated animate__fadeInUp animate__delay-2s" onclick="openModal('assets/photo3.jpg')">
+                <img src="assets/placeholder.jpg" alt="Ulang tahun spesial" class="gallery-img" data-src="assets/photos/1770139377653.jpg">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">Ulang Tahun Spesial</div>
+                    <div class="gallery-date">November 2020</div>
+                </div>
+            </div>
+            
+            <!-- Foto 4 -->
+            <div class="gallery-item animate__animated animate__fadeInUp" onclick="openModal('assets/photo4.jpg')">
+                <img src="assets/placeholder.jpg" alt="Pesta tahun baru bersama" class="gallery-img" data-src="assets/photos/1770220834365.jpg">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">Tahun Baru Bersama</div>
+                    <div class="gallery-date">1 Januari 2021</div>
+                </div>
+            </div>
+            
+            <!-- Foto 5 -->
+            <div class="gallery-item animate__animated animate__fadeInUp animate__delay-1s" onclick="openModal('assets/photo5.jpg')">
+                <img src="assets/placeholder.jpg" alt="Piknik di taman" class="gallery-img" data-src="assets/photos/20260131_181324.jpg">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">Piknik di Taman</div>
+                    <div class="gallery-date">Maret 2021</div>
+                </div>
+            </div>
+            
+            <!-- Foto 6 -->
+            <div class="gallery-item animate__animated animate__fadeInUp animate__delay-2s" onclick="openModal('assets/photo6.jpg')">
+                <img src="assets/placeholder.jpg" alt="Momen sunset romantis" class="gallery-img" data-src="assets/photos/20260204_230157.jpg">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">Sunset Romantis</div>
+                    <div class="gallery-date">Agustus 2021</div>
+                </div>
+            </div>
+        </div>
+            <!-- Foto 7-->
+            <div class="gallery-item animate__animated animate__fadeInUp animate__delay-2s" onclick="openModal('assets/photo7.jpg')">
+                <img src="assets/placeholder.jpg" alt="Momen sunset romantis" class="gallery-img" data-src="assets/photos/IMG_9119.JPG">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">Sunset Romantis</div>
+                    <div class="gallery-date">Agustus 2021</div>
+                </div>
+            </div>
+            <!-- Foto 8-->
+            <div class="gallery-item animate__animated animate__fadeInUp animate__delay-2s" onclick="openModal('assets/photo8.jpg')">
+                <img src="assets/placeholder.jpg" alt="Momen sunset romantis" class="gallery-img" data-src="assets/photos/IMG-20250421-WA0009(1).jpg">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">Sunset Romantis</div>
+                    <div class="gallery-date">Agustus 2021</div>
+                </div>
+            </div>
+            <!-- Foto 9 -->
+            <div class="gallery-item animate__animated animate__fadeInUp animate__delay-2s" onclick="openModal('assets/photo9.jpg')">
+                <img src="assets/placeholder.jpg" alt="Momen sunset romantis" class="gallery-img" data-src="assets/photos/IMG-20250921-WA0000.jpg">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">Sunset Romantis</div>
+                    <div class="gallery-date">Agustus 2021</div>
+                </div>
+            </div>
+            <!-- Foto 10 -->
+            <div class="gallery-item animate__animated animate__fadeInUp animate__delay-2s" onclick="openModal('assets/photo10.jpg')">
+                <img src="assets/placeholder.jpg" alt="Momen sunset romantis" class="gallery-img" data-src="assets/photos/IMG-20251218-WA0039.jpg">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">Sunset Romantis</div>
+                    <div class="gallery-date">Agustus 2021</div>
+                </div>
+            </div>
+            <!-- Foto 11 -->
+            <div class="gallery-item animate__animated animate__fadeInUp animate__delay-2s" onclick="openModal('assets/photo11.jpg')">
+                <img src="assets/placeholder.jpg" alt="Momen sunset romantis" class="gallery-img" data-src="assets/photos/IMG-20260131-WA0029.jpg">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">Sunset Romantis</div>
+                    <div class="gallery-date">Agustus 2021</div>
+                </div>
+            </div>
+            <!-- Foto 12 -->
+            <div class="gallery-item animate__animated animate__fadeInUp animate__delay-2s" onclick="openModal('assets/photo12.jpg')">
+                <img src="assets/placeholder.jpg" alt="Momen sunset romantis" class="gallery-img" data-src="assets/photos/Screenshot_20260125-212914_WhatsApp.jpg">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">Sunset Romantis</div>
+                    <div class="gallery-date">Agustus 2021</div>
+                </div>
+            </div>
+            <!-- Foto 13 -->
+            <div class="gallery-item animate__animated animate__fadeInUp animate__delay-2s" onclick="openModal('assets/photo13.jpg')">
+                <img src="assets/placeholder.jpg" alt="Momen sunset romantis" class="gallery-img" data-src="assets/photos/20260204_230157.jpg">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">Sunset Romantis</div>
+                    <div class="gallery-date">Agustus 2021</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tombol kembali -->
+        <a href="index.html" class="nav-btn back-btn animate__animated animate__fadeIn">
+            <i class="fas fa-arrow-left"></i> Kembali ke Amplop
+        </a>
+        
+        <!-- Modal untuk gambar besar -->
+        <div id="imageModal" class="modal">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <img class="modal-content" id="modalImage">
+        </div>
+    
+    <footer class="footer">
+        <p>Kenangan indah kita akan terus abadi <i class="fas fa-heart heart-icon-footer"></i></p>
+    </footer>
+    
+    <script>
+        // Fungsi untuk membuka modal gambar
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            
+            // Gunakan data-src jika tersedia (untuk gambar dari Unsplash)
+            const imgElement = event.target;
+            const dataSrc = imgElement.getAttribute('data-src');
+            
+            modal.style.display = 'flex';
+            modalImg.src = dataSrc || imageSrc;
+            
+            // Tambahkan event listener untuk menutup modal dengan ESC
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') {
+                    closeModal();
+                }
+            });
+        }
+        
+        // Fungsi untuk menutup modal
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+        
+        // Tutup modal ketika klik di luar gambar
+        document.getElementById('imageModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeModal();
+            }
+        });
+        
+        // Lazy load gambar
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('.gallery-img[data-src]');
+            
+            const imageOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px 50px 0px'
+            };
+            
+            const imageObserver = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.getAttribute('data-src');
+                        img.classList.add('loaded');
+                        observer.unobserve(img);
+                    }
+                });
+            }, imageOptions);
+            
+            images.forEach(function(img) {
+                imageObserver.observe(img);
+            });
+            
+            // Buat efek hati berjatuhan
+            createFloatingHearts();
+            
+            function createFloatingHearts() {
+                const heartsContainer = document.querySelector('.hearts-background');
+                heartsContainer.innerHTML = '';
+                
+                const heartCount = 15;
+                
+                for (let i = 0; i < heartCount; i++) {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤';
+                    
+                    const size = Math.random() * 20 + 10;
+                    const left = Math.random() * 100;
+                    const delay = Math.random() * 15;
+                    const duration = Math.random() * 15 + 10;
+                    const opacity = Math.random() * 0.3 + 0.1;
+                    
+                    heart.style.position = 'absolute';
+                    heart.style.fontSize = `${size}px`;
+                    heart.style.color = `rgba(255, 255, 255, ${opacity})`;
+                    heart.style.left = `${left}%`;
+                    heart.style.top = '100vh';
+                    heart.style.zIndex = '0';
+                    heart.style.animation = `floatHearts ${duration}s linear ${delay}s infinite`;
+                    
+                    heartsContainer.appendChild(heart);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

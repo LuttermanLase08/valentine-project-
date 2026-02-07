@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amplop Valentine - Untukmu</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <!-- Latar belakang dengan efek hati -->
+    <div class="hearts-background"></div>
+    
+    <!-- Kontainer utama -->
+    <div class="container">
+        <header class="header animate__animated animate__fadeInDown">
+            <h1><i class="fas fa-heart"></i> Valentine Special <i class="fas fa-heart"></i></h1>
+            <p class="subtitle">Sebuah pesan cinta untukmu</p>
+        </header>
+        
+        <!-- Amplop Valentine -->
+        <div class="envelope-container animate__animated animate__pulse animate__delay-1s">
+            <div class="envelope">
+                <div class="envelope-front">
+                    <div class="heart-icon"><i class="fas fa-heart"></i></div>
+                    <div class="to-label">Untuk: <span class="recipient">Sayangku</span></div>
+                    <div class="from-label">Dari: <span class="sender">Yang selalu memikirkanmu</span></div>
+                </div>
+                <div class="envelope-back"></div>
+                <div class="letter">
+                    <div class="letter-content">
+                        <h2 class="letter-title">Untuk Cintaku...</h2>
+                        <div class="letter-text">
+                            <p>Setiap hari bersamamu adalah halaman baru dalam kisah terindah yang pernah kutulis. Kamu adalah alasan senyumku, sumber kebahagiaanku, dan arti cinta dalam hidupku.</p>
+                            <p>Di hari kasih sayang ini, aku ingin mengucapkan terima kasih karena telah menjadi bagian terindah dari hidupku. Semoga hari ini penuh dengan kebahagiaan dan cinta yang tak terhingga.</p>
+                            <p class="closing">Dengan cinta yang tak pernah pudar,<br><span class="signature">Dari yang selalu mencintaimu</span></p>
+                        </div>
+                        <div class="letter-footer">
+                            <div class="heart-animation"><i class="fas fa-heart"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flap"></div>
+            </div>
+            
+            <div class="open-envelope-btn">
+                <button id="openBtn"><i class="fas fa-envelope-open-text"></i> Buka Amplop</button>
+                <button id="closeBtn" class="hidden"><i class="fas fa-envelope"></i> Tutup Amplop</button>
+            </div>
+        </div>
+        
+        <!-- Navigasi ke halaman lain -->
+        <div class="navigation animate__animated animate__fadeInUp animate__delay-2s">
+            <h3>Ingin tahu lebih banyak tentang kami?</h3>
+            <div class="nav-buttons">
+                <a href="gallery.html" class="nav-btn gallery-btn">
+                    <i class="fas fa-images"></i> Galeri Kenangan
+                </a>
+                <a href="biodata.html" class="nav-btn biodata-btn">
+                    <i class="fas fa-user-heart"></i> Biodata Kami
+                </a>
+            </div>
+        </div>
+        
+        <!-- Musik latar -->
+        <div class="music-control">
+            <button id="musicBtn" class="music-btn">
+                <i class="fas fa-play"></i> Putar Musik
+            </button>
+            <audio id="bgMusic" loop>
+                <source src="https://assets.mixkit.co/music/preview/mixkit-loving-you-117.mp3" type="audio/mpeg">
+                Browser Anda tidak mendukung elemen audio.
+            </audio>
+        </div>
+        
+        <!-- Efek konfeti -->
+        <div class="confetti-container"></div>
+    </div>
+    
+    <footer class="footer">
+        <p>Dibuat dengan <i class="fas fa-heart heart-icon-footer"></i> untuk hari Valentine</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

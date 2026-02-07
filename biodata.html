@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata Kami - Valentine</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        .biodata-page {
+            padding: 20px;
+        }
+        
+        .biodata-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .biodata-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #e74c8c;
+            margin-bottom: 10px;
+        }
+        
+        .biodata-subtitle {
+            font-size: 1.2rem;
+            color: #8a5a7a;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .couple-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .person-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .person-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .person-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #ffafbd;
+            padding-bottom: 15px;
+        }
+        
+        .person-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b8b, #ff8e53);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.3);
+        }
+        
+        .person-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #e74c8c;
+        }
+        
+        .person-role {
+            font-size: 1.1rem;
+            color: #8a5a7a;
+            font-weight: 600;
+        }
+        
+        .person-details {
+            margin-bottom: 25px;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .detail-item i {
+            width: 30px;
+            color: #ff6b8b;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            min-width: 120px;
+            color: #5a3d5c;
+        }
+        
+        .detail-value {
+            color: #8a5a7a;
+        }
+        
+        .person-quote {
+            font-style: italic;
+            color: #5a3d5c;
+            padding: 15px;
+            background: rgba(255, 175, 189, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #ff6b8b;
+            margin-top: 20px;
+        }
+        
+        .story-container {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+        }
+        
+        .story-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #e74c8c;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .story-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #5a3d5c;
+        }
+        
+        .story-content p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        .timeline {
+            margin-top: 40px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #ff6b8b;
+        }
+        
+        .timeline-item:last-child:before {
+            height: 20px;
+        }
+        
+        .timeline-date {
+            min-width: 100px;
+            background: #ff6b8b;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-align: center;
+            font-weight: 600;
+            margin-right: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .timeline-event {
+            flex-grow: 1;
+            background: rgba(255, 175, 189, 0.1);
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b8b;
+        }
+        
+        .back-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto 50px;
+            text-align: center;
+            background: linear-gradient(45deg, #e74c8c, #ff6b8b);
+        }
+        
+        @media (max-width: 768px) {
+            .biodata-title {
+                font-size: 2.5rem;
+            }
+            
+            .couple-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .person-card {
+                max-width: 100%;
+            }
+            
+            .person-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .person-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .story-container {
+                padding: 25px;
+            }
+            
+            .story-title {
+                font-size: 2.2rem;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+            }
+            
+            .timeline-item:before {
+                left: 15px;
+            }
+            
+            .timeline-date {
+                margin-right: 0;
+                margin-bottom: 15px;
+                align-self: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Latar belakang dengan efek hati -->
+    <div class="hearts-background"></div>
+    
+    <!-- Kontainer utama -->
+    <div class="container biodata-page">
+        <div class="biodata-header animate__animated animate__fadeInDown">
+            <h1 class="biodata-title"><i class="fas fa-heart"></i> Biodata Kita Berdua <i class="fas fa-heart"></i></h1>
+            <p class="biodata-subtitle">Dua hati yang berbeda, satu cinta yang menyatukan. Inilah kami, sepasang kekasih yang saling melengkapi.</p>
+        </div>
+        
+        <!-- Biodata pasangan -->
+        <div class="couple-container">
+            <!-- Person 1 -->
+            <div class="person-card animate__animated animate__fadeInLeft">
+                <div class="person-header">
+                    <div class="person-icon">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <div>
+                        <h2 class="person-name">Asdewi Zega</h2>
+                        <p class="person-role">Perempuan - 19 Tahun</p>
+                    </div>
+                </div>
+                
+                <div class="person-details">
+                    <div class="detail-item">
+                        <i class="fas fa-birthday-cake"></i>
+                        <span class="detail-label">Tanggal Lahir:</span>
+                        <span class="detail-value">19 Oktober 2007</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span class="detail-label">Kota Asal:</span>
+                        <span class="detail-value">Gunungsitoli, Sumatera Utara</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span class="detail-label">Pendidikan:</span>
+                        <span class="detail-value">Kelas XI TKJ</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-briefcase"></i>
+                        <span class="detail-label">Pekerjaan:</span>
+                        <span class="detail-value">Belum Bekerja</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-heart"></i>
+                        <span class="detail-label">Hobi:</span>
+                        <span class="detail-value">Melukis, fotografi, traveling</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-star"></i>
+                        <span class="detail-label">Karakter:</span>
+                        <span class="detail-value">Kreatif, penyayang, humoris</span>
+                    </div>
+                </div>
+                
+                <div class="person-quote">
+                    "Cinta bukan tentang menemukan orang yang sempurna, tetapi tentang melihat orang yang tidak sempurna dengan cara yang sempurna."
+                </div>
+            </div>
+            
+            <!-- Person 2 -->
+            <div class="person-card animate__animated animate__fadeInRight">
+                <div class="person-header">
+                    <div class="person-icon">
+                        <i class="fas fa-male"></i>
+                    </div>
+                    <div>
+                        <h2 class="person-name">Lutterman Lase</h2>
+                        <p class="person-role">Laki-laki - 18 tahun</p>
+                    </div>
+                </div>
+                
+                <div class="person-details">
+                    <div class="detail-item">
+                        <i class="fas fa-birthday-cake"></i>
+                        <span class="detail-label">Tanggal Lahir:</span>
+                        <span class="detail-value">23 Agustus 2008</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span class="detail-label">Kota Asal:</span>
+                        <span class="detail-value">Gunungsitoli, Sumatera Utara</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span class="detail-label">Pendidikan:</span>
+                        <span class="detail-value">XII TKJ 1</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-briefcase"></i>
+                        <span class="detail-label">Pekerjaan:</span>
+                        <span class="detail-value">Belum Bekerja</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-heart"></i>
+                        <span class="detail-label">Hobi:</span>
+                        <span class="detail-value">Bermain gitar, hiking, membaca</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-star"></i>
+                        <span class="detail-label">Karakter:</span>
+                        <span class="detail-value">Penyabar, bertanggung jawab, romantis</span>
+                    </div>
+                </div>
+                
+                <div class="person-quote">
+                    "Cinta sejati adalah ketika kebahagiaan seseorang menjadi lebih penting daripada kebahagiaanmu sendiri."
+                </div>
+            </div>
+        </div>
+        
+        <!-- Kisah cinta -->
+        <div class="story-container animate__animated animate__fadeInUp">
+            <h2 class="story-title">Kisah Cinta Kami</h2>
+            <div class="story-content">
+                <p>Kami pertama kali bertemu di sebuah acara seminar desain dan teknologi pada tahun 2020. Saat itu, Alexandra sedang presentasi tentang desain UI yang inovatif, sementara Bryan terpesona dengan ide-ide kreatifnya. Setelah acara berakhir, Bryan mendekati Alexandra untuk bertukar kontak dengan alasan ingin berdiskusi lebih lanjut tentang teknologi desain.</p>
+                
+                <p>Pertemuan kedua terjadi seminggu kemudian di sebuah kafe. Kami berbicara selama berjam-jam tentang banyak hal - dari pekerjaan, hobi, hingga impian masa depan. Saat itulah kami menyadari ada chemistry yang kuat antara kami berdua. Setiap akhir pekan kami selalu menghabiskan waktu bersama, mulai dari menonton film, menjelajahi tempat-tempat baru, hingga sekadar duduk berdua menikmati sunset.</p>
+                
+                <p>Hubungan kami resmi dimulai pada tanggal 14 Februari 2020, di hari Valentine. Bryan mengajak Alexandra ke restoran favoritnya dan menyatakan perasaannya dengan tulus. Sejak saat itu, kami melalui banyak hal bersama - suka dan duka, tawa dan air mata, serta semua momen berharga yang membentuk kisah cinta kami.</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">Feb 2020</div>
+                        <div class="timeline-event">Pertemuan pertama di seminar desain dan teknologi</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Feb 2020</div>
+                        <div class="timeline-event">Mulai menjalin hubungan di hari Valentine</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Jul 2020</div>
+                        <div class="timeline-event">Liburan pertama bersama ke Bali</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Des 2020</div>
+                        <div class="timeline-event">Merayakan Natal bersama keluarga</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Apr 2021</div>
+                        <div class="timeline-event">Ulang tahun Alexandra yang spesial</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Feb 2022</div>
+                        <div class="timeline-event">Valentine kedua dengan perjalanan romantis</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tombol kembali -->
+        <a href="index.html" class="nav-btn back-btn animate__animated animate__fadeIn">
+            <i class="fas fa-arrow-left"></i> Kembali ke Amplop
+        </a>
+    </div>
+    
+    <footer class="footer">
+        <p>Kisah kita akan terus berlanjut <i class="fas fa-heart heart-icon-footer"></i></p>
+    </footer>
+    
+    <script>
+        // Buat efek hati berjatuhan
+        document.addEventListener('DOMContentLoaded', function() {
+            createFloatingHearts();
+            
+            // Animasi untuk kartu biodata
+            const cards = document.querySelectorAll('.person-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+            });
+            
+            // Animasi untuk timeline
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            timelineItems.forEach((item, index) => {
+                item.style.animation = `fadeInUp 0.5s ease ${index * 0.1 + 0.5}s both`;
+            });
+            
+            // Tambahkan CSS untuk animasi timeline
+            if (!document.getElementById('timeline-animation')) {
+                const style = document.createElement('style');
+                style.id = 'timeline-animation';
+                style.textContent = `
+                    @keyframes fadeInUp {
+                        from {
+                            opacity: 0;
+                            transform: translateY(20px);
+                        }
+                        to {
+                            opacity: 1;
+                            transform: translateY(0);
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        });
+        
+        function createFloatingHearts() {
+            const heartsContainer = document.querySelector('.hearts-background');
+            heartsContainer.innerHTML = '';
+            
+            const heartCount = 15;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤';
+                
+                const size = Math.random() * 20 + 10;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = Math.random() * 15 + 10;
+                const opacity = Math.random() * 0.3 + 0.1;
+                
+                heart.style.position = 'absolute';
+                heart.style.fontSize = `${size}px`;
+                heart.style.color = `rgba(255, 255, 255, ${opacity})`;
+                heart.style.left = `${left}%`;
+                heart.style.top = '100vh';
+                heart.style.zIndex = '0';
+                heart.style.animation = `floatHearts ${duration}s linear ${delay}s infinite`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+    </script>
+</body>
+</html>
